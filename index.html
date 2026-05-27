@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>❤️ FELIZ PRIMER AÑO MI AMOR ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:
+linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.8)),
+url("foto1.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+overflow-x:hidden;
+}
+
+.overlay{
+min-height:100vh;
+padding:40px 20px;
+backdrop-filter: blur(4px);
+}
+
+.hero{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+min-height:100vh;
+}
+
+h1{
+font-family:'Playfair Display', serif;
+font-size:clamp(2.5rem,7vw,5rem);
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,.3);
+}
+
+.subtitulo{
+font-size:1.2rem;
+max-width:800px;
+opacity:.9;
+margin-bottom:30px;
+}
+
+.linea{
+width:140px;
+height:2px;
+background:rgba(255,255,255,.7);
+margin:20px auto;
+}
+
+.carta-container{
+display:flex;
+justify-content:center;
+padding:30px 15px;
+}
+
+.carta{
+max-width:900px;
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.2);
+backdrop-filter: blur(15px);
+border-radius:30px;
+padding:40px;
+font-size:1.2rem;
+line-height:2;
+box-shadow:0 0 30px rgba(255,255,255,.08);
+}
+
+#textoCarta::after{
+content:"|";
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+.galeria{
+padding:80px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+.titulo-galeria{
+text-align:center;
+font-size:2rem;
+margin-bottom:40px;
+font-family:'Playfair Display', serif;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.grid img{
+width:100%;
+height:420px;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+transition:.5s;
+}
+
+.grid img:hover{
+transform:scale(1.03);
+}
+
+.final{
+text-align:center;
+padding:100px 20px;
+max-width:900px;
+margin:auto;
+}
+
+.final h2{
+font-size:2rem;
+margin-bottom:20px;
+font-family:'Playfair Display', serif;
+}
+
+.final p{
+font-size:1.3rem;
+line-height:2;
+}
+
+.corazon{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:subir linear forwards;
+pointer-events:none;
+z-index:999;
+opacity:.8;
+}
+
+@keyframes subir{
+from{
+transform:translateY(0);
+opacity:1;
+}
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+@media(max-width:768px){
+.carta{
+padding:25px;
+font-size:1.05rem;
+}
+
+.grid img{
+height:320px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<section class="hero">
+<h1>❤️ FELIZ PRIMER AÑO MI AMOR ❤️</h1>
+
+<div class="linea"></div>
+
+<p class="subtitulo">
+Un sitio web dedicado al amor de mi vida. En conmemoración de nuestro 1er añito juntos.
+</p>
+</section>
+
+<section class="carta-container">
+<div class="carta">
+<p id="textoCarta"></p>
+</div>
+</section>
+
+<section class="galeria">
+<h2 class="titulo-galeria">Nuestros Momentos ❤️</h2>
+
+<div class="grid">
+
+<!-- FOTOS -->
+<img src="foto1.jpg" alt="">
+<img src="foto2.jpg" alt="">
+<img src="foto3.jpg" alt="">
+<img src="foto4.jpg" alt="">
+
+</div>
+</section>
+
+<section class="final">
+<h2>Para ti, mi amor ❤️</h2>
+
+<p>
+"Ojalá pudieras verte con mis ojos por un momento, que indagues mi mente,
+para que confirmes que solo existes tú en mi ser.
+Te amo mucho, amor.❤️"
+</p>
+</section>
+
+</div>
+
+<script>
+const mensaje = `Gracias por permitirme ser parte de tu vida, por elegirme a mi entre tantos, de ser yo quien ría contigo y seque tus lágrimas.
+
+Tengo toda una vida para complacerte, quererte y servirte... y otra vida que, cuando no este aquí, te amará con toda el alma desde el más allá. ❤️`;
+
+let i = 0;
+const texto = document.getElementById("textoCarta");
+
+function escribirCarta(){
+if(i < mensaje.length){
+texto.innerHTML += mensaje.charAt(i);
+i++;
+setTimeout(escribirCarta, 35);
+}
+}
+
+escribirCarta();
+
+function crearCorazon(){
+const corazon=document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML="❤️";
+
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},10000);
+}
+
+setInterval(crearCorazon,600);
+</script>
+
+</body>
+</html>
